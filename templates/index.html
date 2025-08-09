@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Library Menu</h2>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#book-list">Book List</a></li>
+                <li><a href="#stack-section">Stack Top</a></li>
+                <li><a href="#heap-section">Min Heap</a></li>
+                <li><a href="#tree-section">Tree Traversal</a></li>
+                <li><a href="#borrow-section">Borrow Book</a></li>
+                <li><a href="#history-section">Borrow History</a></li>
+                <li><a href="#queue-section">Queue</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section id="dashboard">
+                <h1>Welcome to Smart Digital Library</h1>
+                <p>This is your dashboard. Use the menu to access different sections of the system.</p>
+            </section>
+
+            <section id="book-list">
+                <h2>Available Books</h2>
+                <div id="book-list-container"></div>
+            </section>
+
+            <section id="stack-section">
+                <h2> Top of Stack</h2>
+                <p id="stack-top"></p>
+            </section>
+
+            <section id="heap-section">
+                <h2>Most Borrowed (Min Heap)</h2>
+                <p id="heap-min"></p>
+            </section>
+
+            <section id="tree-section">
+                <h2>Book Order (Binary Tree)</h2>
+                <p id="tree-inorder"></p>
+            </section>
+
+            <section id="borrow-section">
+                <h2>Borrow a Book</h2>
+                <input id="studentName" placeholder="Enter your name">
+                <input id="bookTitle" placeholder="Enter book title">
+                <button onclick="borrowBook()">Borrow</button>
+                <p id="borrow-status"></p>
+            </section>
+
+            <section id="history-section">
+                <h2>Borrow History</h2>
+                <input id="studentId" placeholder="Enter student ID">
+                <button onclick="checkHistory()">View History</button>
+                <ul id="history-list"></ul>
+            </section>
+
+            <section id="queue-section">
+                <h2> Borrow Queue</h2>
+                <p>This section will show the queue of students waiting for books.</p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

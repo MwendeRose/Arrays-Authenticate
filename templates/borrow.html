@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Borrow System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>📚 Library Borrow System</h1>
+
+    <h2>Borrow a Book</h2>
+    <form method="POST" action="/borrow">
+        <input type="text" name="student_id" placeholder="Student ID" required>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="book" placeholder="Book Title" required>
+        <button type="submit">Borrow</button>
+    </form>
+
+    <h2>Borrow Queue</h2>
+    <table>
+        <tr><th>Student ID</th><th>Name</th><th>Book</th><th>Date Borrowed</th><th>Return Date</th></tr>
+        {% for item in queue %}
+        <tr>
+            <td>{{ item.student_id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.book }}</td>
+            <td>{{ item.date_borrowed }}</td>
+            <td>{{ item.return_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/process"><button>Process Next Borrow</button></a>
+
+    <h2>Borrow History</h2>
+    {% for student, records in history.items() %}
+        <h3>{{ student }}</h3>
+        <table>
+            <tr><th>Name</th><th>Book</th><th>Date Borrowed</th><th>Return Date</th></tr>
+            {% for rec in records %}
+            <tr>
+                <td>{{ rec.name }}</td>
+                <td>{{ rec.book }}</td>
+                <td>{{ rec.date_borrowed }}</td>
+                <td>{{ rec.return_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endfor %}
+</body>
+</html>

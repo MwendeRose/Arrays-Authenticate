@@ -1,75 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Smart Digital Library</title>
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Library Management Online</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #3498db;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+    }
+
+    .auth-links a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .auth-links a:hover {
+      background-color: #3498db;
+    }
+
+    .layout {
+      flex: 1;
+      display: flex;
+      height: calc(100vh - 120px); /* subtract header + footer */
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #1a252f;
+      padding: 20px 0;
+      border-right: 2px solid #3498db;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 15px;
+      margin: 4px 0;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+      background-color: rgba(255,255,255,0.05);
+    }
+
+    .sidebar a:hover {
+      background-color: #3498db;
+      border-left: 3px solid #e74c3c;
+      color: #fff;
+      transform: translateX(5px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .content {
+      flex: 1;
+      background-color: #f8f9fa;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .content h2 {
+      color: #2c3e50;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 3px solid #3498db;
+    }
+
+    .footer-links a {
+      color: #fff;
+      margin-right: 15px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #3498db;
+    }
+
+    .social-icons span {
+      margin-left: 10px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-icons span:hover {
+      color: #3498db;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h2>Library Menu</h2>
-            <ul>
-                <li><a href="#dashboard">Dashboard</a></li>
-                <li><a href="#book-list">Book List</a></li>
-                <li><a href="#stack-section">Stack Top</a></li>
-                <li><a href="#heap-section">Min Heap</a></li>
-                <li><a href="#tree-section">Tree Traversal</a></li>
-                <li><a href="#borrow-section">Borrow Book</a></li>
-                <li><a href="#history-section">Borrow History</a></li>
-                <li><a href="#queue-section">Queue</a></li>
-            </ul>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <section id="dashboard">
-                <h1>Welcome to Smart Digital Library</h1>
-                <p>This is your dashboard. Use the menu to access different sections of the system.</p>
-            </section>
-
-            <section id="book-list">
-                <h2>Available Books</h2>
-                <div id="book-list-container"></div>
-            </section>
-
-            <section id="stack-section">
-                <h2> Top of Stack</h2>
-                <p id="stack-top"></p>
-            </section>
-
-            <section id="heap-section">
-                <h2>Most Borrowed (Min Heap)</h2>
-                <p id="heap-min"></p>
-            </section>
-
-            <section id="tree-section">
-                <h2>Book Order (Binary Tree)</h2>
-                <p id="tree-inorder"></p>
-            </section>
-
-            <section id="borrow-section">
-                <h2>Borrow a Book</h2>
-                <input id="studentName" placeholder="Enter your name">
-                <input id="bookTitle" placeholder="Enter book title">
-                <button onclick="borrowBook()">Borrow</button>
-                <p id="borrow-status"></p>
-            </section>
-
-            <section id="history-section">
-                <h2>Borrow History</h2>
-                <input id="studentId" placeholder="Enter student ID">
-                <button onclick="checkHistory()">View History</button>
-                <ul id="history-list"></ul>
-            </section>
-
-            <section id="queue-section">
-                <h2> Borrow Queue</h2>
-                <p>This section will show the queue of students waiting for books.</p>
-            </section>
-        </main>
+  <!-- HEADER -->
+  <header>
+    <h1>Digital Library</h1>
+    <div class="auth-links">
+      <a href="#">Login</a>
+      <a href="#">Register</a>
     </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+       <nav class="sidebar">
+      <a href="/binarytree" target="_blank">Binary Tree</a>
+      <a href="/booklist" target="_blank">Book List</a>
+      <a href="/bookset" target="_blank">Book Set</a>
+      <a href="/borrowqueue" target="_blank">Borrow Queue</a>
+      <a href="/viewstack" target="_blank">View Stack</a>
+      <a href="/linkedlist" target="_blank">Linked List</a>
+      <a href="/navigationstack" target="_blank">Navigation</a>
+      <a href="/heap" target="_blank">Heap</a>
+      <a href="/borrow_history" target="_blank">Borrow History</a>
+    </nav>
+
+    <main class="content">
+      <h2>Welcome to My Library</h2>
+      <p>This is your main page area. Use the sidebar navigation to access different sections of your digital library management system.</p>
+
+      <h2>About This System</h2>
+      <p>The Digital Library helps you manage book collections, borrowing queues, and more in an easy-to-use interface.</p>
+
+      <h2>Features</h2>
+      <ul>
+        <li>Organized book management</li>
+        <li>Binary tree structures for indexing</li>
+        <li>Borrow and return queue tracking</li>
+        <li>User-friendly interface</li>
+      </ul>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="social-icons">
+      <span>🌐</span>
+      <span>🐦</span>
+      <span>📘</span>
+    </div>
+    <p>&copy; 2025 Digital Library. All rights reserved.</p>
+  </footer>
 </body>
 </html>
